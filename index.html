@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>roxtheninja firmwares</title>
+<meta name="description" content="ROXDRUM and ROXTECH, two live groovebox firmwares for the M-VAVE FM-1. Install them, try them in the browser, read the manuals and get the code.">
+<meta property="og:title" content="roxtheninja: firmwares for the M-VAVE FM-1">
+<meta property="og:description" content="ROXDRUM for techno, jungle and ambient. ROXTECH for dark techno. Install, try in the browser, manuals and code.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(fonts/barlow.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(fonts/barlow-semibold.woff2) format("woff2")}
+@font-face{font-family:Tektur;font-weight:700;font-display:swap;src:url(fonts/tektur.woff2) format("woff2")}
+@font-face{font-family:Chakra;font-weight:700;font-display:swap;src:url(fonts/chakra-bold.woff2) format("woff2")}
+:root{color-scheme:dark;--bg:#04070a;--ink:#eef4f8;--muted:#a3b1bd;--rule:#1d2932;--side:max(4vw,16px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"Arial Narrow",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.skip{position:absolute;left:16px;top:-80px;background:#fff;color:#000;padding:10px 16px;z-index:9}.skip:focus{top:8px}
+.blue{--hi:#1e96ff;--on:#00122b;--soft:#9ccbff;--deep:#071a38;--face:Tektur}
+.green{--hi:#39ff14;--on:#042000;--soft:#9fe892;--deep:#07200a;--face:Chakra}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding:14px var(--side)}
+header h1{font-size:26px;line-height:1.1;margin-right:4px}
+header p{color:var(--muted);margin-right:auto}
+nav{display:flex;flex-wrap:wrap;gap:0 24px}
+nav a{display:flex;align-items:center;min-height:44px;text-decoration:none}nav a:hover{text-decoration:underline}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fw{position:relative;isolation:isolate;padding:clamp(24px,3vw,48px) var(--side) clamp(28px,3vw,48px);background:var(--deep) center 40%/cover;display:flex;flex-direction:column;align-items:center;text-align:center}
+.fw.blue{background-image:url(img/road.svg)}.fw.green{background-image:url(img/lab.svg)}
+.fw::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#04070a99,#04070a33 35%,#04070ad9 78%,#04070a)}
+.fw h2{display:flex;align-items:center;gap:12px;font:700 clamp(36px,4.6vw,60px)/1 var(--face),Barlow,sans-serif}
+.fw h2 svg{width:.85em;height:.85em;flex:none}
+.fw .for{color:var(--soft);font-size:19px;margin:8px 0 22px}
+.screen{display:block;width:min(100%,340px);padding:16px;border-radius:24px;background:#000;border:2px solid color-mix(in srgb,var(--hi) 35%,#10161c);box-shadow:0 18px 50px #000a}
+.screen img{display:block;width:100%;height:auto;aspect-ratio:1;image-rendering:pixelated;border-radius:4px}
+.fw .what{max-width:30em;margin:22px 0 20px;text-wrap:pretty}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:min(100%,460px)}
+.acts a{display:flex;align-items:center;justify-content:center;min-height:50px;padding:6px 10px;border-radius:8px;text-decoration:none;font-weight:700;background:#04070ad9;border:1px solid color-mix(in srgb,var(--hi) 55%,transparent);line-height:1.2}
+.acts a:hover{background:color-mix(in srgb,var(--hi) 24%,#04070a)}
+.acts .main{background:var(--hi);color:var(--on);border-color:var(--hi)}.acts .main:hover{background:var(--soft)}
+section.band{padding:clamp(40px,5vw,72px) var(--side)}
+.in{max-width:1160px;margin:auto}
+.band h2{font-size:clamp(28px,3vw,38px);line-height:1.1;margin-bottom:24px}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-top:1px solid var(--rule)}
+thead th{border:0;font:700 24px/1.1 var(--face),sans-serif;color:var(--hi)}
+tbody th{color:var(--muted);font-weight:400}
+thead td{border:0}col:first-child{width:22%}
+.both{margin-top:18px;color:var(--muted);max-width:44em}
+.files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(28px,5vw,80px)}
+.files h3{font:700 26px/1.1 var(--face),sans-serif;color:var(--hi);margin-bottom:10px}
+.files li{border-top:1px solid var(--rule)}
+.files li a{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:0 12px;align-items:center;min-height:46px;padding:8px 0;text-decoration:none}
+.files li a:hover span{text-decoration:underline}
+.files b{color:var(--soft)}.files .links a{grid-template-columns:minmax(0,1fr)}
+summary{cursor:pointer;min-height:48px;padding:12px 0;border-top:1px solid var(--rule);color:var(--soft);font-weight:700}
+.note{background:#0b1319}
+.note ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(24px,4vw,56px)}
+.note b{display:block;font-size:20px;margin-bottom:4px}
+footer{padding:28px var(--side) 40px;color:var(--muted);font-size:15px}footer .in{display:grid;gap:8px}
+@media(max-width:760px){
+header{gap:0 20px}header p{flex-basis:100%;order:1;font-size:16px}header nav{order:2}
+.pair,.files,.note ol{grid-template-columns:minmax(0,1fr)}
+.screen{width:min(74vw,290px);padding:12px;border-radius:18px}
+table{font-size:15px}th,td{padding-right:10px}thead th{font-size:19px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<h1>roxtheninja</h1>
+<p>Firmwares for the M-VAVE FM-1</p>
+<nav aria-label="Site"><a href="#roxdrum">ROXDRUM</a><a href="#roxtech">ROXTECH</a><a href="#versions">Versions</a><a href="https://github.com/roxtheninja">GitHub</a></nav>
+</header>
+<main id="main">
+<div class="pair">
+<article class="fw blue" id="roxdrum">
+<h2><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 4h5L6 28H1z" fill="#0d5fc4"/><path d="M18 4h5l-7 24h-5z" fill="#1e96ff"/><path d="M28 4h4l-6 24h-5z" fill="#9ccbff"/></svg>ROXDRUM</h2>
+<p class="for">Techno, jungle and ambient</p>
+<a class="screen" href="https://roxtheninja.github.io/roxdrum/emu/"><img src="img/roxdrum-screen.png" width="720" height="720" alt="Try ROXDRUM in the browser. Its LIVE page: a car on a night road, four tracks and the tempo, all in blue."></a>
+<p class="what">Chopped breaks, chord pads, bass lines and an 808 / 909 drum machine that you play and loop live.</p>
+<div class="acts"><a class="main" href="https://roxtheninja.github.io/roxdrum/install/">Install 1.9.9</a><a href="https://roxtheninja.github.io/roxdrum/emu/">Try it in the browser</a><a href="https://roxtheninja.github.io/roxdrum/ROXDRUM-manual.pdf">Manual (PDF)</a><a href="https://github.com/roxtheninja/roxdrum">Code</a></div>
+</article>
+<article class="fw green" id="roxtech">
+<h2><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 3h8M13.5 3v9L5 26.5A2 2 0 0 0 6.8 29h18.4a2 2 0 0 0 1.8-2.500L18.500 12V3" fill="none" stroke="#e9f5e7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 19h11l4.500 8H6z" fill="#39ff14"/></svg>ROXTECH</h2>
+<p class="for">Dark techno</p>
+<a class="screen" href="https://roxtheninja.github.io/roxtech/emu/"><img src="img/roxtech-screen.png" width="720" height="720" alt="Try ROXTECH in the browser. Its LIVE page: a laboratory with a radioactive flask, four tracks, four layers and the tempo, all in green."></a>
+<p class="what">Industrial loops, metal and acid sequences that never sound the same twice, an acid bass and hard drums.</p>
+<div class="acts"><a class="main" href="https://roxtheninja.github.io/roxtech/install/">Install 1.6.1</a><a href="https://roxtheninja.github.io/roxtech/emu/">Try it in the browser</a><a href="https://roxtheninja.github.io/roxtech/ROXTECH-manual.pdf">Manual (PDF)</a><a href="https://github.com/roxtheninja/roxtech">Code</a></div>
+</article>
+</div>
+<section class="band"><div class="in">
+<h2>Which one to install</h2>
+<table><colgroup><col><col><col></colgroup>
+<thead><tr><td></td><th scope="col" class="blue">ROXDRUM</th><th scope="col" class="green">ROXTECH</th></tr></thead>
+<tbody>
+<tr><th scope="row">Music</th><td>Techno, jungle, ambient</td><td>Dark techno</td></tr>
+<tr><th scope="row">Tracks</th><td>Breaks, pads, bass, drums</td><td>Loops, synth, bass, drums</td></tr>
+<tr><th scope="row">Drums</th><td>808 and 909</td><td>Two hard kits</td></tr>
+<tr><th scope="row">Its own</th><td>Chord pads and chopped breaks</td><td>Four background layers, and a pitch for the loops</td></tr>
+<tr><th scope="row">Your sounds</th><td><a href="https://roxtheninja.github.io/roxdrum/companion/">Load your own breaks</a></td><td><a href="https://roxtheninja.github.io/roxtech/companion/">Load your own loops</a></td></tr>
+</tbody></table>
+<p class="both">Both have a page made for playing live, sixteen effects, build-ups, four versions of each sequence, twelve songs to start from, six projects and MIDI clock.</p>
+</div></section>
+<section class="band note"><div class="in">
+<h2>Before you install</h2>
+<ol><li><b>Back up first</b>These firmwares do not read what another firmware has saved, and may write over it.</li>
+<li><b>Use Chrome or Edge</b>Connect the FM-1 to the computer by USB and open the install page there.</li>
+<li><b>You can go back</b>The install page can put M-VAVE's own firmware back. You install at your own risk.</li></ol>
+</div></section>
+<section class="band" id="versions"><div class="in">
+<h2>Versions and files</h2>
+<div class="files" id="files">
+<div class="blue"><h3>ROXDRUM</h3><ul><li><a href="https://github.com/roxtheninja/roxdrum/tree/main/versions/1.9.9"><b>1.9.9</b><span>Final version: a cleaner start screen</span></a></li><li><a href="https://github.com/roxtheninja/roxdrum/tree/main/versions/1.9.8"><b>1.9.8</b><span>GLUE pumps with the kick, and no clicks</span></a></li><li><a href="https://github.com/roxtheninja/roxdrum/tree/main/versions/1.9.7"><b>1.9.7</b><span>The pads have names of their own</span></a></li><li><a href="https://github.com/roxtheninja/roxdrum/tree/main/versions/1.9.6"><b>1.9.6</b><span>GLUE, a compressor on the mix</span></a></li></ul>
+<details><summary>Earlier versions</summary><ul><li><a href="https://github.com/roxtheninja/roxdrum/tree/main/versions/1.9.5"><b>1.9.5</b><span>Notes and source</span></a></li><li><a href="https://github.com/roxtheninja/roxdrum/tree/main/versions/1.9.4"><b>1.9.4</b><span>Notes and source</span></a></li><li><a href="https://github.com/roxtheninja/roxdrum/tree/main/versions/1.9.3"><b>1.9.3</b><span>Notes and source</span></a></li><li><a href="https://github.com/roxtheninja/roxdrum/tree/main/versions/1.9.2"><b>1.9.2</b><span>Notes and source</span></a></li><li><a href="https://github.com/roxtheninja/roxdrum/tree/main/versions/1.9.1"><b>1.9.1</b><span>Notes and source</span></a></li><li><a href="https://github.com/roxtheninja/roxdrum/tree/main/versions/1.9.0"><b>1.9.0</b><span>Notes and source</span></a></li><li><a href="https://github.com/roxtheninja/roxdrum/tree/main/versions/1.8.1"><b>1.8.1</b><span>Notes and source</span></a></li></ul></details>
+<ul class="links"><li><a href="https://roxtheninja.github.io/roxdrum/firmware/roxdrum-1.9.9.fwsc"><span>Download roxdrum-1.9.9.fwsc</span></a></li><li><a href="https://github.com/roxtheninja/roxdrum/releases"><span>Releases, with their checksums</span></a></li><li><a href="https://github.com/roxtheninja/roxdrum/tree/main/source"><span>Source code</span></a></li><li><a href="https://github.com/roxtheninja/roxdrum/blob/main/source/samples/CREDITS.md"><span>Credits, sound by sound</span></a></li></ul></div>
+<div class="green"><h3>ROXTECH</h3><ul><li><a href="https://github.com/roxtheninja/roxtech/tree/main/Roxtech%201.6.1"><b>1.6.1</b><span>TAPE STOP on all the tracks takes half the work</span></a></li><li><a href="https://github.com/roxtheninja/roxtech/tree/main/Roxtech%201.6.0"><b>1.6.0</b><span>The loop's pitch, on its own page</span></a></li><li><a href="https://github.com/roxtheninja/roxtech/tree/main/Roxtech%201.5.3"><b>1.5.3</b><span>LOWPASS and TAPE STOP clean on all the tracks</span></a></li><li><a href="https://github.com/roxtheninja/roxtech/tree/main/Roxtech%201.5.2"><b>1.5.2</b><span>Effects on many tracks no longer break up the sound</span></a></li></ul>
+<details><summary>Earlier versions</summary><ul><li><a href="https://github.com/roxtheninja/roxtech/tree/main/Roxtech%201.5.1"><b>1.5.1</b><span>An identity of its own</span></a></li><li><a href="https://github.com/roxtheninja/roxtech/tree/main/Roxtech%201.5.0"><b>1.5.0</b><span>Effects and EQ on the layers, and a DIRT knob</span></a></li><li><a href="https://github.com/roxtheninja/roxtech/tree/main/Roxtech%201.4.0"><b>1.4.0</b><span>Each layer with its own page, knobs and mute</span></a></li><li><a href="https://github.com/roxtheninja/roxtech/tree/main/Roxtech%201.3.0"><b>1.3.0</b><span>The laboratory: new screens and lettering</span></a></li><li><a href="https://github.com/roxtheninja/roxtech/tree/main/Roxtech%201.2.0"><b>1.2.0</b><span>A new bass, LAYERS, and a new mix</span></a></li><li><a href="https://github.com/roxtheninja/roxtech/tree/main/Roxtech%201.1.0"><b>1.1.0</b><span>SYNTH, metal and acid</span></a></li><li><a href="https://github.com/roxtheninja/roxtech/tree/main/Roxtech%201.0.0"><b>1.0.0</b><span>The first one</span></a></li></ul></details>
+<ul class="links"><li><a href="https://roxtheninja.github.io/roxtech/firmware/roxtech-1.6.1.fwsc"><span>Download roxtech-1.6.1.fwsc</span></a></li><li><a href="https://github.com/roxtheninja/roxtech/releases"><span>Releases, with their checksums</span></a></li><li><a href="https://github.com/roxtheninja/roxtech/tree/main/source"><span>Source code</span></a></li><li><a href="https://github.com/roxtheninja/roxtech/blob/main/source/samples/CREDITS.md"><span>Credits, sound by sound</span></a></li></ul></div>
+
+</div></div></section>
+</main>
+<footer><div class="in"><p>Free software, GPL-3.0. What each firmware is built from is on the last page of its manual and in the credits of its code.</p><p>M-VAVE and FM-1 are trademarks of their owners. Not affiliated with M-VAVE.</p></div></footer>
+</body>
+</html>
